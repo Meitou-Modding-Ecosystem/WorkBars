@@ -69,5 +69,6 @@ A `needs-release` label means the merged change only reaches players after promo
 
 ## This repo
 
-This is the template. A repo created from it keeps this file and replaces this section with its own notes: the mod's folder and slug,
-the frameworks it locks, its docs.
+- Work Bars (`WorkBars/`, mod id `work.bars`, slug `work-bars`; docs `docs/work-bars.md`): a progress bar over characters working a machine,
+  through the engine's `CharacterCold.ModTaskBar` (upstream). Pure code, no records (`WorkBars.mod` ships empty). No frameworks: `engine`
+  follows the newest upstream tag (`engine-update.yml`).
