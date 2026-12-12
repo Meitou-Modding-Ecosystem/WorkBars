@@ -19,4 +19,15 @@ public sealed class WorkBarsSettings
     /// </summary>
     [Setting("Bars for everyone", Hint = "Also show the bar over town workers and anyone else working a machine.", VisibleWhen = nameof(Shown))]
     public bool Everyone { get; set; }
+
+    /// <summary>
+    /// The mod version whose What's new window the player closed ("" for none; GutenStructure docs/whats-new.md). Never shown in the menu.
+    /// </summary>
+    [Setting("What's new seen at", VisibleWhen = nameof(HideSeenVersion))]
+    public string SeenVersion { get; set; } = "";
+
+    /// <summary>
+    /// Always false: hides <see cref="SeenVersion"/> from the settings page.
+    /// </summary>
+    public bool HideSeenVersion => false;
 }

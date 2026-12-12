@@ -1,3 +1,4 @@
+using GutenStructure.WhatsNew;
 using Meitou.Modding;
 using Meitou.Simulation;
 using Meitou.Simulation.Production;
@@ -25,7 +26,7 @@ public sealed class WorkBarsMod : IMod
     public void Initialize(ModContext context)
     {
         var settings = new WorkBarsSettings();
-        context.AddSettings(settings);
+        WhatsNewWindow.Add(context, context.AddSettings(settings));
         context.AddSystem(SystemName, build => new WorkBarsSystem(settings, build.Find<ProductionSystem>()), SystemAnchor.End);
     }
 }
