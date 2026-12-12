@@ -38,3 +38,9 @@ Settings screen, Mods page, Work Bars:
 - `WorkBarsSystem`: who worked this tick and their bars. `MachineBars`: a machine's bar. `ProductionNames`: captions from the production system
   (the research read once a tick). `ShownBars`: setting and taking off this mod's bars.
 - Tests (`WorkBars.Tests`) build machines and a world in memory: no game install.
+
+## What's new
+
+Once a world runs, when the mod is newer than the version the player last saw, the shared What's new window (GutenStructure
+docs/whats-new.md) lists each release since from `WorkBars/changes.json` (newest first). Its X, Esc or a click outside it closes it and keeps
+the version in the hidden setting `SeenVersion`. Each player-facing version bump adds an entry at the top.
