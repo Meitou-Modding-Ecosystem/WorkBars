@@ -1,0 +1,32 @@
+using GutenStructure.WhatsNew;
+using Meitou.Modding;
+using Meitou.Simulation;
+using Meitou.Simulation.Production;
+
+namespace WorkBars;
+
+/// <summary>
+/// The mod's entry, named by "entry" in meitou.json: the settings and the system that sets the bars (docs/work-bars.md).
+/// </summary>
+public sealed class WorkBarsMod : IMod
+{
+    /// <summary>
+    /// The mod's manifest id.
+    /// </summary>
+    public const string Id = "work.bars";
+
+    /// <summary>
+    /// The registered system's name.
+    /// </summary>
+    public const string SystemName = "work-bars";
+
+    /// <summary>
+    /// Registers the settings, then the system at the end of the tick, after production has marked who did work.
+    /// </summary>
+    public void Initialize(ModContext context)
+    {
+        var settings = new WorkBarsSettings();
+        WhatsNewWindow.Add(context, context.AddSettings(settings));
+        context.AddSystem(SystemName, build => new WorkBarsSystem(settings, build.Find<ProductionSystem>()), SystemAnchor.End);
+    }
+}
