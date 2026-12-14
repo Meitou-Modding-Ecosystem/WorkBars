@@ -6,6 +6,7 @@ namespace WorkBars;
 /// <summary>
 /// Sets the bars at the end of each tick (docs/work-bars.md): over every character that did machine work this tick (<c>CharacterCold.Operating</c>
 /// at <c>OperateSite</c>), the player's own unless <see cref="WorkBarsSettings.Everyone"/>; with <see cref="WorkBarsSettings.Shown"/> off, none.
+/// Other mods' captions (<see cref="WorkBarsApi"/>) are added to each bar.
 /// </summary>
 public sealed class WorkBarsSystem(WorkBarsSettings settings, ProductionSystem? production, Func<World, string, Machine?>? machineAt = null)
     : ITickSystem
@@ -37,7 +38,8 @@ public sealed class WorkBarsSystem(WorkBarsSettings settings, ProductionSystem? 
         }
 
         var names = new ProductionNames(world, production);
-        _bars.Show(world, Bars(world, settings.Everyone, site => _machineAt(world, site), names));
+        _bars.Show(world, Bars(world, settings.Everyone, site => _machineAt(world, site), names)
+            .Select(b => (b.Who, WorkBarsApi.Captioned(world, b.Who, b.Bar))));
     }
 
     /// <summary>
