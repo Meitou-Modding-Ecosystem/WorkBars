@@ -97,6 +97,71 @@ public sealed class WorkBarsSystemTests
         Assert.Equal(theirs, Cold(world, worker).ModTaskBar);
     }
 
+    [Fact]
+    public void Another_mods_caption_is_added_to_the_bar_in_brackets()
+    {
+        var world = NewWorld();
+        var worker = Put(world, player: true, operating: true);
+        var idle = Put(world, player: true, operating: false);
+        Func<World, CharacterId, string?> taught = (w, who) => w == world && who == worker ? " taught by Hollin, x1.7 " : null;
+        Func<World, CharacterId, string?> none = (_, _) => "  ";
+        Func<World, CharacterId, string?> second = (w, _) => w == world ? "tired" : null;
+        WorkBarsApi.AddCaption(taught);
+        WorkBarsApi.AddCaption(taught);
+        WorkBarsApi.AddCaption(none);
+        WorkBarsApi.AddCaption(second);
+        try
+        {
+            var system = new WorkBarsSystem(new WorkBarsSettings(), production: null, (_, site) => Stove(site));
+            system.SlowWorld(world);
+
+            Assert.Equal("dried meat (taught by Hollin, x1.7; tired)", Cold(world, worker).ModTaskBar?.Text);
+            Assert.Equal(0.6f, Cold(world, worker).ModTaskBar?.Progress);
+            Assert.Null(Cold(world, idle).ModTaskBar);
+        }
+        finally
+        {
+            WorkBarsApi.RemoveCaption(taught);
+            WorkBarsApi.RemoveCaption(none);
+            WorkBarsApi.RemoveCaption(second);
+        }
+    }
+
+    [Fact]
+    public void A_caption_that_throws_is_dropped_and_the_bar_still_shows()
+    {
+        var world = NewWorld();
+        var worker = Put(world, player: true, operating: true);
+        Func<World, CharacterId, string?> broken = (w, _) => w == world ? throw new InvalidOperationException("broken") : null;
+        WorkBarsApi.AddCaption(broken);
+
+        var system = new WorkBarsSystem(new WorkBarsSettings(), production: null, (_, site) => Stove(site));
+        system.SlowWorld(world);
+
+        Assert.Equal("dried meat", Cold(world, worker).ModTaskBar?.Text);
+        Assert.False(WorkBarsApi.RemoveCaption(broken));
+    }
+
+    [Fact]
+    public void Removing_a_caption_takes_it_off_at_the_next_tick()
+    {
+        var world = NewWorld();
+        var worker = Put(world, player: true, operating: true);
+        Func<World, CharacterId, string?> taught = (w, _) => w == world ? "taught" : null;
+        WorkBarsApi.AddCaption(taught);
+        var system = new WorkBarsSystem(new WorkBarsSettings(), production: null, (_, site) => Stove(site));
+        system.SlowWorld(world);
+        Assert.Equal("dried meat (taught)", Cold(world, worker).ModTaskBar?.Text);
+
+        Assert.True(WorkBarsApi.RemoveCaption(taught));
+        system.SlowWorld(world);
+
+        Assert.Equal("dried meat", Cold(world, worker).ModTaskBar?.Text);
+    }
+
+    [Fact]
+    public void The_api_version_is_one() => Assert.Equal(1, WorkBarsApi.Version);
+
     /// <summary>
     /// The stove every operating test character works: dried meat, 60% along.
     /// </summary>
