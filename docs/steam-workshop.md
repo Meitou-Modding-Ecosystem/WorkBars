@@ -6,6 +6,7 @@ signed in to the Steam account that will own the item.
 
 ## This mod's page
 
+- Item: [3856545840](https://steamcommunity.com/sharedfiles/filedetails/?id=3856545840), public, owned by kite651 and watched by Workshop Watcher.
 - Title: `[Meitou] Work Bars`.
 - Description: [workshop/description.txt](workshop/description.txt), Steam BBCode, ASCII, no double quotes or backslashes (`WorkshopPageTests`).
   steamcmd sets it only when the item is created; after that, change it on the item's page and here together.
@@ -17,7 +18,7 @@ The commands use these values. Set them once per PowerShell window:
 $Repo = "Meitou-Modding-Ecosystem/WorkBars"
 $Slug = "work-bars"
 $Mod = "WorkBars"
-$Version = "0.1.0"
+$Version = "0.2.0"
 $Work = "$HOME\Downloads\$Mod-Workshop"
 $Watcher = "$env:LOCALAPPDATA\WorkshopWatcher\WorkshopWatcher.ps1"
 $SteamUser = "your Steam account name"
