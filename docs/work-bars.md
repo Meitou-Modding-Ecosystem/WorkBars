@@ -26,6 +26,17 @@ machine work (`Task_OperateMachine` is not a `ProgressBarTask`), so the mod sets
 
 Names are the game's record names, translated through the mods' text sources as the game's windows show them.
 
+## Captions from other mods
+
+`WorkBarsApi` (type `WorkBars.WorkBarsApi`, assembly `WorkBars`) lets another mod add a short note to the bars this mod shows, without fighting
+over the engine's one mod bar. Call it by reflection, so the other mod runs without Work Bars, and read `Version` first (1).
+
+- `AddCaption(Func<World, CharacterId, string?>)`: asked once a tick for each character with a Work Bars bar, on the thread that ticks the
+  world, after every other system. Its text, trimmed, goes after the caption in brackets ("Dried meat (taught by Hollin, x1.7)"); several mods'
+  texts are joined by "; ". Null or blank adds nothing. The same function added twice counts once; one that throws is dropped.
+- `RemoveCaption(...)`: takes it away from the next tick; false when it was not there.
+- Only characters Work Bars shows a bar for get a caption; with Work Bars missing or its bars off, nothing is shown.
+
 ## Settings
 
 Settings screen, Mods page, Work Bars:
@@ -35,7 +46,7 @@ Settings screen, Mods page, Work Bars:
 
 ## Code
 
-- `WorkBarsSystem`: who worked this tick and their bars. `MachineBars`: a machine's bar. `ProductionNames`: captions from the production system
+- `WorkBarsSystem`: who worked this tick and their bars. `WorkBarsApi`: other mods' captions. `MachineBars`: a machine's bar. `ProductionNames`: captions from the production system
   (the research read once a tick). `ShownBars`: setting and taking off this mod's bars.
 - Tests (`WorkBars.Tests`) build machines and a world in memory: no game install.
 

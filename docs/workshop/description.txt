@@ -1,0 +1,27 @@
+[h1]Work Bars[/h1]
+A progress bar over each of your people working a machine, like the one the game shows while someone picks a lock. You can see at a glance what they are making and how far along it is.
+
+[h2]What a bar shows[/h2]
+[list]
+[*][b]Crafting bench:[/b] the first craft in the queue and its progress.
+[*][b]Research bench:[/b] the research at the top of the queue and how much of it is done.
+[*][b]Farm:[/b] the crop being harvested.
+[*][b]Stoves, refineries, mines, wells and other machines:[/b] the item being made and how close the next one is.
+[/list]
+Training dummies keep the game's own Training bar. Machines that make nothing, such as generators, show no bar.
+
+[h2]Settings[/h2]
+Under Work Bars on the Mods page of the Settings screen:
+[list]
+[*][b]Machine work bars[/b] (on): turns the bars on or off.
+[*][b]Bars for everyone[/b] (off): also shows bars over town workers and anyone else working a machine.
+[/list]
+
+[h2]Requirements[/h2]
+Requires MeitouClient. No other mods. Pure code, so it is safe to add to or remove from a save.
+
+[h2]For modders[/h2]
+Other mods can add a short note to a bar, such as who is teaching the worker: [url=https://github.com/Meitou-Modding-Ecosystem/WorkBars/blob/release/docs/work-bars.md]Captions from other mods[/url].
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/WorkBars
+GPL-3.0-or-later.
