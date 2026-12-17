@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using GutenStructure.WhatsNew;
 using Meitou.Modding;
 using Meitou.Simulation;
@@ -21,10 +22,11 @@ public sealed class WorkBarsMod : IMod
     public const string SystemName = "work-bars";
 
     /// <summary>
-    /// Registers the settings, then the system at the end of the tick, after production has marked who did work.
+    /// Gives the engine the translations, registers the settings, then the system at the end of the tick, after production has marked who did work.
     /// </summary>
     public void Initialize(ModContext context)
     {
+        ModText.Register(context);
         var settings = new WorkBarsSettings();
         WhatsNewWindow.Add(context, context.AddSettings(settings));
         context.AddSystem(SystemName, build => new WorkBarsSystem(settings, build.Find<ProductionSystem>()), SystemAnchor.End);
