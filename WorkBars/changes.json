@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.3.0",
+    "lines": [
+      "Work Bars now speaks every language Kenshi offers: German, Spanish, French, Italian, Japanese, Korean, Brazilian Portuguese, Russian and Simplified Chinese."
+    ]
+  },
+  {
     "version": "0.2.0",
     "lines": [
       "Other mods can add a short note to a work bar: with Apprenticeship, a bar shows who is teaching the worker."
