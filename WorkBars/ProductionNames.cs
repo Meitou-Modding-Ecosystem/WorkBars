@@ -6,20 +6,20 @@ using Meitou.Simulation.Production;
 namespace WorkBars;
 
 /// <summary>
-/// The names of the world's production (<see cref="ProductionSystem"/>), for one tick: the research is read once, when the first research bench
-/// asks. Without the production system (a world that does not build it) items and crafts show their record names and no research shows.
+/// The names of the world's production (<see cref="ProductionSystem"/>), for one tick: each bench owner's research is read once, when its first
+/// research bench asks. Without the production system (a world that does not build it) items and crafts show their record names and no research shows.
 /// </summary>
-public sealed class ProductionNames(World world, ProductionSystem? production) : IWorkNames
+public sealed class ProductionNames(World world, ProductionSystem? production, Func<int, ResearchSnapshot?>? viewOf = null) : IWorkNames
 {
     /// <summary>
-    /// Whether <see cref="_research"/> has been read this tick.
+    /// The research view of a bench owner's faction: <see cref="ResearchViews.Of"/> unless the caller gave another (tests).
     /// </summary>
-    bool _researchRead;
+    readonly Func<int, ResearchSnapshot?> _viewOf = viewOf ?? (owner => production is null ? null : ResearchViews.Of(world, production, owner));
 
     /// <summary>
-    /// The research being worked, once read.
+    /// The research read this tick, by bench owner.
     /// </summary>
-    (string Name, float Progress)? _research;
+    readonly Dictionary<int, (string Name, float Progress)?> _research = [];
 
     /// <inheritdoc/>
     public string Item(string record) =>
@@ -29,21 +29,21 @@ public sealed class ProductionNames(World world, ProductionSystem? production) :
     public string Craft(CraftRecipe recipe) => production is null ? recipe.Name : recipe.ShownName(production.Items.Db);
 
     /// <inheritdoc/>
-    public (string Name, float Progress)? Research()
+    public (string Name, float Progress)? Research(string bench)
     {
-        if (_researchRead) return _research;
+        int owner = world.Buildings.Find(bench)?.Owner ?? -1;
+        if (_research.TryGetValue(owner, out var known)) return known;
 
-        _researchRead = true;
-        _research = FirstResearch();
-        return _research;
+        return _research[owner] = FirstResearch(owner);
     }
 
     /// <summary>
-    /// The first queued research of the research window's view (on the simulation's thread, as the host's snapshot reads it).
+    /// The first queued research of <paramref name="owner"/>'s research window's view (on the simulation's thread, as the host's snapshot reads
+    /// it).
     /// </summary>
-    (string Name, float Progress)? FirstResearch()
+    (string Name, float Progress)? FirstResearch(int owner)
     {
-        if (production?.ResearchView(world).Queue is not { Count: > 0 } queue) return null;
+        if (_viewOf(owner)?.Queue is not { Count: > 0 } queue) return null;
 
         return (queue[0].Name, queue[0].Progress);
     }
