@@ -18,7 +18,8 @@ public interface IWorkNames
     string Craft(CraftRecipe recipe);
 
     /// <summary>
-    /// The research being worked, first in the queue, and its share done (0..1); null with an empty queue.
+    /// The research the bench at site <paramref name="bench"/> works on, first in its owner's queue, and its share done (0..1); null with an empty
+    /// queue or an owner with no research.
     /// </summary>
-    (string Name, float Progress)? Research();
+    (string Name, float Progress)? Research(string bench);
 }

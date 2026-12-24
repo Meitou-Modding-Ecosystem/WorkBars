@@ -18,7 +18,7 @@ machine work (`Task_OperateMachine` is not a `ProgressBarTask`), so the mod sets
 | Machine | Caption | Fill |
 | --- | --- | --- |
 | Crafting bench | the first queued craft (weapon model and item) | that craft's progress |
-| Research bench | the research first in the queue | its share done, as the research window shows it |
+| Research bench | the research first in its owner's queue (a clan's bench: the clan's) | its share done, as the research window shows it |
 | Farm | the crop | the plant being harvested |
 | Any other machine with an output (stove, refinery, mine, well...) | the item it makes | progress to the next item |
 | Training dummy | none: the game draws its own Training bar | |
@@ -47,7 +47,8 @@ Settings screen, Mods page, Work Bars:
 ## Code
 
 - `WorkBarsSystem`: who worked this tick and their bars. `WorkBarsApi`: other mods' captions. `MachineBars`: a machine's bar. `ProductionNames`: captions from the production system
-  (the research read once a tick). `ShownBars`: setting and taking off this mod's bars.
+  (each bench owner's research read once a tick). `ResearchViews`: a faction's research view (Meitou 0.27.1's per-faction research, found by
+  reflection; an older game shows the single player's). `ShownBars`: setting and taking off this mod's bars.
 - Tests (`WorkBars.Tests`) build machines and a world in memory: no game install.
 
 ## What's new

@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.3.1",
+    "lines": [
+      "In a clans game, a research bench's bar shows the research of the clan that owns the bench, not the host's."
+    ]
+  },
+  {
     "version": "0.3.0",
     "lines": [
       "Work Bars now speaks every language Kenshi offers: German, Spanish, French, Italian, Japanese, Korean, Brazilian Portuguese, Russian and Simplified Chinese."
