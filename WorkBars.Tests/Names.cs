@@ -19,5 +19,5 @@ sealed class Names : IWorkNames
     public string Craft(CraftRecipe recipe) => "craft:" + recipe.Name;
 
     /// <inheritdoc/>
-    public (string Name, float Progress)? Research() => Researching;
+    public (string Name, float Progress)? Research(string bench) => Researching;
 }
