@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.3.2",
+    "lines": [
+      "Work Bars now speaks Ukrainian, the language Meitou adds to Kenshi's nine."
+    ]
+  },
+  {
     "version": "0.3.1",
     "lines": [
       "In a clans game, a research bench's bar shows the research of the clan that owns the bench, not the host's."
