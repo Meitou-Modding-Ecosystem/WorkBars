@@ -3,18 +3,20 @@ A progress bar over each of your people working a machine, like the one the game
 
 [h2]What a bar shows[/h2]
 [list]
-[*][b]Crafting bench:[/b] the first craft in the queue and its progress.
+[*][b]Crafting bench:[/b] the craft being worked on and its progress. With a crafting bill, also which one of how many is being made ('3 of 10'), or the stock against its target ('4 of 10 in stock').
 [*][b]Research bench:[/b] the research at the top of the queue and how much of it is done.
 [*][b]Farm:[/b] the crop being harvested.
 [*][b]Stoves, refineries, mines, wells and other machines:[/b] the item being made and how close the next one is.
 [/list]
-Training dummies keep the game's own Training bar. Machines that make nothing, such as generators, show no bar.
+Every bar also shows about how much game time is left until it fills (about 2h 10m), and grows wider when its caption needs the room. Training dummies keep the game's own Training bar. Machines that make nothing, such as generators, show no bar.
 
 [h2]Settings[/h2]
 Under Work Bars on the Mods page of the Settings screen:
 [list]
 [*][b]Machine work bars[/b] (on): turns the bars on or off.
 [*][b]Bars for everyone[/b] (off): also shows bars over town workers and anyone else working a machine.
+[*][b]Show queue count[/b] (on): the crafting bill's count.
+[*][b]Show time left[/b] (on): the time left.
 [/list]
 
 [h2]Requirements[/h2]

@@ -2,5 +2,14 @@
   "Machine work bars": "机器工作进度条",
   "A bar over each of your people working a machine, with what it makes and how far along it is.": "在操作机器的己方人员头顶显示进度条，标明正在制作的物品和完成程度。",
   "Bars for everyone": "为所有人显示",
-  "Also show the bar over town workers and anyone else working a machine.": "城镇工人和其他操作机器的人头顶也显示进度条。"
+  "Also show the bar over town workers and anyone else working a machine.": "城镇工人和其他操作机器的人头顶也显示进度条。",
+  "{1} of {2}": "第 {1}/{2} 个",
+  "{1} of {2} in stock": "库存 {1}/{2}",
+  "~{1}m": "约{1}分钟",
+  "~{1}h {2}m": "约{1}小时{2}分钟",
+  "~{1}d {2}h": "约{1}天{2}小时",
+  "Show queue count": "显示队列计数",
+  "A crafting bill's bar shows which one of how many is being made, or the stock against its target.": "制作订单的进度条显示正在制作第几个（共几个），或库存与目标的对比。",
+  "Show time left": "显示剩余时间",
+  "A bar shows about how much game time is left until it fills.": "进度条显示大约还需多少游戏时间才会填满。"
 }

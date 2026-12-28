@@ -2,5 +2,14 @@
   "Machine work bars": "기계 작업 막대",
   "A bar over each of your people working a machine, with what it makes and how far along it is.": "기계로 작업 중인 동료 머리 위에 만드는 물건과 진행도를 보여 주는 막대를 띄운다.",
   "Bars for everyone": "모두에게 막대 표시",
-  "Also show the bar over town workers and anyone else working a machine.": "마을 일꾼 등 기계로 일하는 다른 사람에게도 막대를 표시한다."
+  "Also show the bar over town workers and anyone else working a machine.": "마을 일꾼 등 기계로 일하는 다른 사람에게도 막대를 표시한다.",
+  "{1} of {2}": "{2}개 중 {1}번째",
+  "{1} of {2} in stock": "재고 {1} / {2}",
+  "~{1}m": "약 {1}분",
+  "~{1}h {2}m": "약 {1}시간 {2}분",
+  "~{1}d {2}h": "약 {1}일 {2}시간",
+  "Show queue count": "대기열 수 표시",
+  "A crafting bill's bar shows which one of how many is being made, or the stock against its target.": "제작 주문 막대에 몇 개 중 몇 번째를 만드는지, 또는 목표 대비 재고를 표시합니다.",
+  "Show time left": "남은 시간 표시",
+  "A bar shows about how much game time is left until it fills.": "막대가 다 찰 때까지 남은 게임 시간을 대략 표시합니다."
 }
