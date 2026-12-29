@@ -22,7 +22,8 @@ public sealed class WorkBarsMod : IMod
     public const string SystemName = "work-bars";
 
     /// <summary>
-    /// Gives the engine the translations, registers the settings, then the system at the end of the tick, after production has marked who did work.
+    /// Gives the engine the translations, registers the settings, then the system at the end of the tick, after production has marked who did work,
+    /// and widens the engine's bars for long captions (<see cref="TaskBarRoom"/>).
     /// </summary>
     public void Initialize(ModContext context)
     {
@@ -30,5 +31,6 @@ public sealed class WorkBarsMod : IMod
         var settings = new WorkBarsSettings();
         WhatsNewWindow.Add(context, context.AddSettings(settings));
         context.AddSystem(SystemName, build => new WorkBarsSystem(settings, build.Find<ProductionSystem>()), SystemAnchor.End);
+        context.Log(TaskBarRoom.Patch(context.Harmony));
     }
 }

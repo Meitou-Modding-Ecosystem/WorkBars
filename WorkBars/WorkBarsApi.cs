@@ -49,12 +49,13 @@ public static class WorkBarsApi
     }
 
     /// <summary>
-    /// <paramref name="bar"/> with every caption's text for <paramref name="who"/> added in brackets, joined by "; ".
+    /// Every added caption's text for <paramref name="who"/>, trimmed, without the null or blank ones (<see cref="BarDetails.Captioned"/> puts
+    /// them in brackets after the bar's own details).
     /// </summary>
-    internal static TaskBar Captioned(World world, CharacterId who, TaskBar bar)
+    internal static IReadOnlyList<string> Notes(World world, CharacterId who)
     {
         var captions = s_captions;
-        if (captions.Length == 0) return bar;
+        if (captions.Length == 0) return [];
 
         List<string>? texts = null;
         foreach (var caption in captions)
@@ -73,6 +74,6 @@ public static class WorkBarsApi
             if (!string.IsNullOrWhiteSpace(text)) (texts ??= []).Add(text.Trim());
         }
 
-        return texts is null ? bar : bar with { Text = $"{bar.Text} ({string.Join("; ", texts)})" };
+        return texts is null ? [] : texts;
     }
 }

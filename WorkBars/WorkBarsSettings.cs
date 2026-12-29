@@ -21,6 +21,19 @@ public sealed class WorkBarsSettings
     public bool Everyone { get; set; }
 
     /// <summary>
+    /// Whether a crafting bill's bar shows its count: "3 of 10", or the stock against its target.
+    /// </summary>
+    [Setting("Show queue count", Hint = "A crafting bill's bar shows which one of how many is being made, or the stock against its target.",
+        VisibleWhen = nameof(Shown))]
+    public bool QueueCount { get; set; } = true;
+
+    /// <summary>
+    /// Whether a bar shows the game time left to fill it, once the mod has seen it fill for a while.
+    /// </summary>
+    [Setting("Show time left", Hint = "A bar shows about how much game time is left until it fills.", VisibleWhen = nameof(Shown))]
+    public bool TimeLeft { get; set; } = true;
+
+    /// <summary>
     /// The mod version whose What's new window the player closed ("" for none; GutenStructure docs/whats-new.md). Never shown in the menu.
     /// </summary>
     [Setting("What's new seen at", VisibleWhen = nameof(HideSeenVersion))]

@@ -2,5 +2,14 @@
   "Machine work bars": "Смужки роботи машин",
   "A bar over each of your people working a machine, with what it makes and how far along it is.": "Смужка над кожним вашим персонажем, що працює на машині: що вона виробляє і скільки вже зроблено.",
   "Bars for everyone": "Смужки для всіх",
-  "Also show the bar over town workers and anyone else working a machine.": "Показувати смужку також над міськими робітниками й усіма іншими, хто працює на машині."
+  "Also show the bar over town workers and anyone else working a machine.": "Показувати смужку також над міськими робітниками й усіма іншими, хто працює на машині.",
+  "{1} of {2}": "{1} з {2}",
+  "{1} of {2} in stock": "{1} з {2} на складі",
+  "~{1}m": "~{1} хв",
+  "~{1}h {2}m": "~{1} год {2} хв",
+  "~{1}d {2}h": "~{1} д {2} год",
+  "Show queue count": "Показувати лік черги",
+  "A crafting bill's bar shows which one of how many is being made, or the stock against its target.": "Смуга замовлення на виготовлення показує, який предмет із скількох робиться, або запас порівняно з ціллю.",
+  "Show time left": "Показувати залишок часу",
+  "A bar shows about how much game time is left until it fills.": "Смуга показує, скільки приблизно ігрового часу лишилося до її заповнення."
 }
