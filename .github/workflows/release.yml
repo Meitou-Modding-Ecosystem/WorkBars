@@ -38,7 +38,7 @@ jobs:
     if: needs.release.outputs.skipped != 'true' && vars.NEXUS_FILE_ID != ''
     permissions:
       contents: read
-    uses: TheIvoryDisaster/GutenStructure/.github/workflows/upload-nexus-mods.yml@50ea0e63936bf5dca71330984e5b1ad6e50cd900
+    uses: TheIvoryDisaster/GutenStructure/.github/workflows/upload-nexus-mods.yml@44f2e851cac6e5926263fe7e2add39baae89c20c
     with:
       mod-folder: WorkBars
       slug: work-bars
