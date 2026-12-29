@@ -2,5 +2,14 @@
   "Machine work bars": "機械作業バー",
   "A bar over each of your people working a machine, with what it makes and how far along it is.": "機械で作業中の仲間の頭上に、作っている物と進み具合を示すバーを表示する。",
   "Bars for everyone": "全員にバーを表示",
-  "Also show the bar over town workers and anyone else working a machine.": "町の労働者など、機械で作業している他の人にもバーを表示する。"
+  "Also show the bar over town workers and anyone else working a machine.": "町の労働者など、機械で作業している他の人にもバーを表示する。",
+  "{1} of {2}": "{1} / {2}",
+  "{1} of {2} in stock": "在庫 {1} / {2}",
+  "~{1}m": "約{1}分",
+  "~{1}h {2}m": "約{1}時間{2}分",
+  "~{1}d {2}h": "約{1}日{2}時間",
+  "Show queue count": "キューの数を表示",
+  "A crafting bill's bar shows which one of how many is being made, or the stock against its target.": "製作指示のバーに、何個中何個目を作っているか、または目標に対する在庫数を表示する。",
+  "Show time left": "残り時間を表示",
+  "A bar shows about how much game time is left until it fills.": "バーが満ちるまでのおおよそのゲーム内時間を表示する。"
 }

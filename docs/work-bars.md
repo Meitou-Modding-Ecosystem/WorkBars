@@ -2,7 +2,8 @@
 
 A floating progress bar over a character working a machine, the bar the game draws over someone picking a lock. The game draws none for
 machine work (`Task_OperateMachine` is not a `ProgressBarTask`), so the mod sets the engine's code-mod bar, `CharacterCold.ModTaskBar`
-(MeitouClient docs/modding.md "Task bars"). No engine change and no records: `WorkBars.mod` ships empty.
+(MeitouClient docs/modding.md "Task bars"). No engine change and no records: `WorkBars.mod` ships empty; one Harmony patch widens the
+engine's bar for long captions.
 
 ## Who gets a bar
 
@@ -10,21 +11,47 @@ machine work (`Task_OperateMachine` is not a `ProgressBarTask`), so the mod sets
   `OperateSite`) gets a bar: only the player's people unless **Bars for everyone** is on.
 - A bar comes off at the first tick the character does no work at the machine, only while it is
   still this mod's: another mod's bar set since stays.
-- The engine shows a mod bar over any character within the name tags' range and draws none over a carried character. Bars are display only:
-  not saved, set again by the first tick after a load.
+- The engine shows a mod bar over any character within the name tags' range and draws none over a carried character. Bars are not saved, set
+  again by the first tick after a load; only the bills' amounts go into the save ("Queue count").
 
 ## What a bar shows
 
 | Machine | Caption | Fill |
 | --- | --- | --- |
-| Crafting bench | the first queued craft (weapon model and item) | that craft's progress |
+| Crafting bench | the craft it works on (weapon model and item): the first queued, or with crafting bills the first bill that needs work | that craft's progress |
 | Research bench | the research first in its owner's queue (a clan's bench: the clan's) | its share done, as the research window shows it |
 | Farm | the crop | the plant being harvested |
 | Any other machine with an output (stove, refinery, mine, well...) | the item it makes | progress to the next item |
 | Training dummy | none: the game draws its own Training bar | |
 | A machine with nothing of the above (a generator) | none | |
 
-Names are the game's record names, translated through the mods' text sources as the game's windows show them.
+Names are the game's record names, translated through the mods' text sources as the game's windows show them. After the name, in brackets,
+come the queue count and the time left (each when its setting is on and it has one), then other mods' captions: "Plank (3 of 10, ~2h 10m;
+taught by Hollin)".
+
+### Queue count
+
+Crafting bills (Meitou 0.53.0, read by reflection so older games run the mod without it):
+
+- A bill that makes a fixed amount shows which one of how many is being made: "3 of 10". The game keeps only what is left, so the mod notes
+  the amount the first time it sees the bill (a bill first seen part made counts from what was left then) and adds what the player adds later.
+  The amounts go into the save (`IModSaveData`); a bill is forgotten once its bench is worked without it.
+- A bill that crafts until the settlement holds a stock shows that stock against its target: "4 of 10 in stock" (with the bill's grade filter
+  on a game that has one).
+- A craft without a bill (an older game) shows no count.
+
+### Time left
+
+About how much game time is left until the bar fills: "~25m", "~2h 10m" (to 5 minutes), "~3d 4h". Measured from how fast the bar fills over
+game hours (at least 0.05 h a measurement, smoothed), so the worker's skill, power and the game speed all count. It shows once a bar has filled
+for a while, starts again when the caption changes and is not saved.
+
+### Room for the caption
+
+The engine draws the bar at a fixed width (the game's `Kenshi_ProgressBarPanel` layout). A Harmony prefix on the engine's private
+`StealthView.AddTaskBar` (`TaskBarRoom`) widens a bar whose caption does not fit to the caption's measured width (`PlayerInterface.MeasureUiText`,
+plus a margin) and keeps it centred; a caption that fits keeps the game's width, so the game's own bars look as before. On a game where those
+members are missing or changed nothing is patched (the log says so) and long captions are cut off; `TaskBarRoomTests` fails on such an engine.
 
 ## Captions from other mods
 
@@ -43,12 +70,16 @@ Settings screen, Mods page, Work Bars:
 
 - **Machine work bars** (on): off takes every bar of this mod away at the next tick.
 - **Bars for everyone** (off, shown while the bars are on): also town workers and anyone else working a machine.
+- **Show queue count** (on, shown while the bars are on): a crafting bill's count ("Queue count").
+- **Show time left** (on, shown while the bars are on): the time left ("Time left").
 
 ## Code
 
 - `WorkBarsSystem`: who worked this tick and their bars. `WorkBarsApi`: other mods' captions. `MachineBars`: a machine's bar. `ProductionNames`: captions from the production system
   (each bench owner's research read once a tick). `ResearchViews`: a faction's research view (Meitou 0.27.1's per-faction research, found by
-  reflection; an older game shows the single player's). `ShownBars`: setting and taking off this mod's bars.
+  reflection; an older game shows the single player's). `ShownBars`: setting and taking off this mod's bars. `CraftBills`: a bench's bills, by reflection. `BillTotals`: the bills' amounts, saved.
+  `WorkRates`: how fast each bar fills. `BarDetails`: the count, the time left and the caption's brackets.
+  `TaskBarRoom`: the patch that widens a bar for its caption.
 - Tests (`WorkBars.Tests`) build machines and a world in memory: no game install.
 
 ## What's new

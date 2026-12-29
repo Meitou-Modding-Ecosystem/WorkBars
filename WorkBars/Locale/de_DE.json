@@ -2,5 +2,14 @@
   "Machine work bars": "Arbeitsbalken an Maschinen",
   "A bar over each of your people working a machine, with what it makes and how far along it is.": "Ein Balken über jeder deiner Leute, die an einer Maschine arbeiten, mit dem, was sie herstellt, und wie weit sie ist.",
   "Bars for everyone": "Balken für alle",
-  "Also show the bar over town workers and anyone else working a machine.": "Zeigt den Balken auch über Stadtarbeitern und allen anderen, die an einer Maschine arbeiten."
+  "Also show the bar over town workers and anyone else working a machine.": "Zeigt den Balken auch über Stadtarbeitern und allen anderen, die an einer Maschine arbeiten.",
+  "{1} of {2}": "{1} von {2}",
+  "{1} of {2} in stock": "{1} von {2} auf Lager",
+  "~{1}m": "~{1} Min.",
+  "~{1}h {2}m": "~{1} Std. {2} Min.",
+  "~{1}d {2}h": "~{1} T. {2} Std.",
+  "Show queue count": "Warteschlange zählen",
+  "A crafting bill's bar shows which one of how many is being made, or the stock against its target.": "Der Balken eines Fertigungsauftrags zeigt, das wievielte von wie vielen gerade entsteht, oder den Lagerbestand gegenüber dem Ziel.",
+  "Show time left": "Restzeit zeigen",
+  "A bar shows about how much game time is left until it fills.": "Ein Balken zeigt ungefähr, wie viel Spielzeit bleibt, bis er voll ist."
 }
