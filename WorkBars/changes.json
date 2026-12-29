@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.4.0",
+    "lines": [
+      "A crafting bill's bar now shows which one of how many is being made, or the stock against its target.",
+      "Every bar shows about how much game time is left until it fills.",
+      "Both can be turned off in the mod settings.",
+      "A bar grows wider when its caption would not fit."
+    ]
+  },
+  {
     "version": "0.3.2",
     "lines": [
       "Work Bars now speaks Ukrainian, the language Meitou adds to Kenshi's nine."
