@@ -14,34 +14,34 @@ public static class CraftBills
     /// <summary>
     /// <c>CraftState.NextCraft</c>: the first craft whose bill still needs work; null on a game without bills.
     /// </summary>
-    static readonly PropertyInfo? s_nextCraft = typeof(CraftState).GetProperty("NextCraft");
+    static readonly PropertyInfo? NextCraft = typeof(CraftState).GetProperty("NextCraft");
 
     /// <summary>
     /// <c>CraftJob.Bill</c>; null on a game without bills.
     /// </summary>
-    static readonly PropertyInfo? s_bill = typeof(CraftJob).GetProperty("Bill");
+    static readonly PropertyInfo? BillProperty = typeof(CraftJob).GetProperty("Bill");
 
     /// <summary>
     /// <c>CraftBill.Id</c> and <c>CraftBill.Settings</c>.
     /// </summary>
-    static readonly PropertyInfo? s_id = s_bill?.PropertyType.GetProperty("Id"), s_settings = s_bill?.PropertyType.GetProperty("Settings");
+    static readonly PropertyInfo? IdProperty = BillProperty?.PropertyType.GetProperty("Id"), SettingsProperty = BillProperty?.PropertyType.GetProperty("Settings");
 
     /// <summary>
     /// <c>CraftBillSettings.Remaining</c> and <c>CraftBillSettings.StockTarget</c>.
     /// </summary>
-    static readonly PropertyInfo? s_remaining = s_settings?.PropertyType.GetProperty("Remaining"),
-        s_target = s_settings?.PropertyType.GetProperty("StockTarget");
+    static readonly PropertyInfo? RemainingProperty = SettingsProperty?.PropertyType.GetProperty("Remaining"),
+        TargetProperty = SettingsProperty?.PropertyType.GetProperty("StockTarget");
 
     /// <summary>
     /// <c>CraftBillSettings.CountStock</c>: a stock bill's count of the settlement's stock, with its grade filter.
     /// </summary>
-    static readonly MethodInfo? s_countStock = s_settings?.PropertyType.GetMethod("CountStock", BindingFlags.Public | BindingFlags.Static);
+    static readonly MethodInfo? CountStock = SettingsProperty?.PropertyType.GetMethod("CountStock", BindingFlags.Public | BindingFlags.Static);
 
     /// <summary>
     /// <c>CraftState.BillStock</c> and <c>CraftState.GradedBillStock</c>: the bench settlement's stock, refreshed by the production system.
     /// </summary>
-    static readonly PropertyInfo? s_baseStock = typeof(CraftState).GetProperty("BillStock", BindingFlags.NonPublic | BindingFlags.Instance),
-        s_gradedStock = typeof(CraftState).GetProperty("GradedBillStock", BindingFlags.NonPublic | BindingFlags.Instance);
+    static readonly PropertyInfo? BaseStock = typeof(CraftState).GetProperty("BillStock", BindingFlags.NonPublic | BindingFlags.Instance),
+        GradedStock = typeof(CraftState).GetProperty("GradedBillStock", BindingFlags.NonPublic | BindingFlags.Instance);
 
     /// <summary>
     /// The craft <paramref name="craft"/> works on: the first whose bill needs work, or the first in the queue on a game without bills; null when
@@ -49,9 +49,9 @@ public static class CraftBills
     /// </summary>
     public static CraftJob? Worked(CraftState craft)
     {
-        if (s_nextCraft is null) return craft.Queue is [var first, ..] ? first : null;
+        if (NextCraft is null) return craft.Queue is [var first, ..] ? first : null;
 
-        return s_nextCraft.GetValue(craft) as CraftJob;
+        return NextCraft.GetValue(craft) as CraftJob;
     }
 
     /// <summary>
@@ -60,10 +60,10 @@ public static class CraftBills
     /// </summary>
     public static BillCount? Of(CraftState craft, CraftJob job)
     {
-        if (s_bill?.GetValue(job) is not { } bill || s_id?.GetValue(bill) is not Guid id || s_settings?.GetValue(bill) is not { } settings) return null;
-        if (s_remaining?.GetValue(settings) is not int remaining) return null;
+        if (BillProperty?.GetValue(job) is not { } bill || IdProperty?.GetValue(bill) is not Guid id || SettingsProperty?.GetValue(bill) is not { } settings) return null;
+        if (RemainingProperty?.GetValue(settings) is not int remaining) return null;
 
-        if (s_target?.GetValue(settings) is not int target) return new BillCount(id, remaining, null, null);
+        if (TargetProperty?.GetValue(settings) is not int target) return new BillCount(id, remaining, null, null);
 
         return new BillCount(id, remaining, target, Stock(craft, job.Option, settings));
     }
@@ -74,12 +74,12 @@ public static class CraftBills
     /// </summary>
     static int? Stock(CraftState craft, CraftOption option, object settings)
     {
-        if (s_baseStock?.GetValue(craft) is not IReadOnlyDictionary<string, int> baseStock) return null;
-        if (s_countStock is null || s_gradedStock?.GetValue(craft) is not { } graded) return baseStock.GetValueOrDefault(option.Item);
+        if (BaseStock?.GetValue(craft) is not IReadOnlyDictionary<string, int> baseStock) return null;
+        if (CountStock is null || GradedStock?.GetValue(craft) is not { } graded) return baseStock.GetValueOrDefault(option.Item);
 
         try
         {
-            return s_countStock.Invoke(null, [baseStock, graded, option.Kind, option.Item, option.Level, settings]) as int?;
+            return CountStock.Invoke(null, [baseStock, graded, option.Kind, option.Item, option.Level, settings]) as int?;
         }
         catch (Exception e) when (e is TargetInvocationException or ArgumentException)
         {
