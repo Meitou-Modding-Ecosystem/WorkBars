@@ -124,11 +124,11 @@ public sealed class QueueAndTimeTests
         var system = new WorkBarsSystem(new WorkBarsSettings(), production: null, (_, _) => bench);
 
         system.SlowWorld(world);
-        Assert.Equal("craft:Plank (1 of 10)", Text(world, worker));
+        Assert.Equal("Plank (1 of 10)", Text(world, worker));
 
         job.Bill = job.Bill! with { Settings = job.Bill.Settings with { Remaining = 8 } };
         system.SlowWorld(world);
-        Assert.Equal("craft:Plank (3 of 10)", Text(world, worker));
+        Assert.Equal("Plank (3 of 10)", Text(world, worker));
     }
 
     [Fact]
@@ -140,7 +140,7 @@ public sealed class QueueAndTimeTests
 
         system.SlowWorld(world);
 
-        Assert.Equal("craft:Plank (0 of 10 in stock)", Text(world, worker));
+        Assert.Equal("Plank (0 of 10 in stock)", Text(world, worker));
     }
 
     [Fact]
@@ -155,7 +155,7 @@ public sealed class QueueAndTimeTests
         job.Progress = 0.25f;
         system.SlowWorld(world);
 
-        Assert.Equal("craft:Plank (1 of 2, ~3h 0m)", Text(world, worker));
+        Assert.Equal("Plank (1 of 2, ~3h 0m)", Text(world, worker));
     }
 
     [Fact]
@@ -171,7 +171,7 @@ public sealed class QueueAndTimeTests
         job.Progress = 0.25f;
         system.SlowWorld(world);
 
-        Assert.Equal("craft:Plank", Text(world, worker));
+        Assert.Equal("Plank", Text(world, worker));
     }
 
     /// <summary>
