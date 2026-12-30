@@ -34,6 +34,25 @@ public sealed class WorkBarsSettings
     public bool TimeLeft { get; set; } = true;
 
     /// <summary>
+    /// The smallest and largest sizes of <see cref="BarSize"/> and <see cref="TextSize"/>, percent of the game's, and the slider's step.
+    /// </summary>
+    public const int MinSize = 100, MaxSize = 500, SizeStep = 25;
+
+    /// <summary>
+    /// How large this mod's bars are drawn, percent of the game's bar: wider and taller about the bar's top middle (<see cref="TaskBarRoom"/>).
+    /// </summary>
+    [Setting("Bar size (%)", Hint = "How large work bars are drawn, up to five times the game's bar.", Min = MinSize, Max = MaxSize, Step = SizeStep,
+        VisibleWhen = nameof(Shown))]
+    public int BarSize { get; set; } = MinSize;
+
+    /// <summary>
+    /// How large this mod's bars' text is drawn, percent of the game's standard text; a bar grows to fit it (<see cref="TaskBarRoom"/>).
+    /// </summary>
+    [Setting("Bar text size (%)", Hint = "How large the text on work bars is drawn, up to five times the game's text. A bar grows to fit it.",
+        Min = MinSize, Max = MaxSize, Step = SizeStep, VisibleWhen = nameof(Shown))]
+    public int TextSize { get; set; } = MinSize;
+
+    /// <summary>
     /// The mod version whose What's new window the player closed ("" for none; GutenStructure docs/whats-new.md). Never shown in the menu.
     /// </summary>
     [Setting("What's new seen at", VisibleWhen = nameof(HideSeenVersion))]

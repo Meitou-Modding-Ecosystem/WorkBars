@@ -17,6 +17,8 @@ Under Work Bars on the Mods page of the Settings screen:
 [*][b]Bars for everyone[/b] (off): also shows bars over town workers and anyone else working a machine.
 [*][b]Show queue count[/b] (on): the crafting bill's count.
 [*][b]Show time left[/b] (on): the time left.
+[*][b]Bar size (%)[/b] (100): how large work bars are drawn, up to 500%.
+[*][b]Bar text size (%)[/b] (100): how large their text is drawn, up to 500%. A bar grows to fit it.
 [/list]
 
 [h2]Requirements[/h2]

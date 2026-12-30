@@ -9,6 +9,7 @@ namespace WorkBars.Tests;
 /// Who gets a bar (docs/work-bars.md): characters that did machine work this tick, the player's own unless the setting says everyone; bars come off
 /// once the work stops or the setting is turned off, and another mod's bar is left alone.
 /// </summary>
+[Collection(OwnCaptionsCollection.Name)]
 public sealed class WorkBarsSystemTests
 {
     [Fact]
