@@ -10,6 +10,7 @@ namespace WorkBars.Tests;
 /// raised with the amount, a stock bill's stock against its target, the bench's working bill rather than a finished one, the time left measured
 /// from the fill, the settings that turn each off, and the caption's layout with other mods' notes.
 /// </summary>
+[Collection(OwnCaptionsCollection.Name)]
 public sealed class QueueAndTimeTests
 {
     [Fact]

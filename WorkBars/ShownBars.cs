@@ -35,6 +35,7 @@ public sealed class ShownBars
         }
 
         _shown = next;
+        OwnCaptions.Publish(next.Values.Select(bar => bar.Text));
     }
 
     /// <summary>
@@ -46,6 +47,7 @@ public sealed class ShownBars
 
         TakeOff(world, _shown);
         _shown = [];
+        OwnCaptions.Publish([]);
     }
 
     /// <summary>
