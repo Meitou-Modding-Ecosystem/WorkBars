@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.5.0",
+    "lines": [
+      "New settings make work bars up to five times larger, and their text up to five times larger, each on its own slider."
+    ]
+  },
+  {
     "version": "0.4.0",
     "lines": [
       "A crafting bill's bar now shows which one of how many is being made, or the stock against its target.",

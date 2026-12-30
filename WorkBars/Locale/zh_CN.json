@@ -11,5 +11,9 @@
   "Show queue count": "显示队列计数",
   "A crafting bill's bar shows which one of how many is being made, or the stock against its target.": "制作订单的进度条显示正在制作第几个（共几个），或库存与目标的对比。",
   "Show time left": "显示剩余时间",
-  "A bar shows about how much game time is left until it fills.": "进度条显示大约还需多少游戏时间才会填满。"
+  "A bar shows about how much game time is left until it fills.": "进度条显示大约还需多少游戏时间才会填满。",
+  "Bar size (%)": "进度条大小 (%)",
+  "How large work bars are drawn, up to five times the game's bar.": "工作进度条的绘制大小，最大为游戏进度条的五倍。",
+  "Bar text size (%)": "进度条文字大小 (%)",
+  "How large the text on work bars is drawn, up to five times the game's text. A bar grows to fit it.": "工作进度条上文字的绘制大小，最大为游戏文字的五倍。进度条会变大以容纳文字。"
 }

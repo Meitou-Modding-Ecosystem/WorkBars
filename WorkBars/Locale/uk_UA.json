@@ -11,5 +11,9 @@
   "Show queue count": "Показувати лік черги",
   "A crafting bill's bar shows which one of how many is being made, or the stock against its target.": "Смуга замовлення на виготовлення показує, який предмет із скількох робиться, або запас порівняно з ціллю.",
   "Show time left": "Показувати залишок часу",
-  "A bar shows about how much game time is left until it fills.": "Смуга показує, скільки приблизно ігрового часу лишилося до її заповнення."
+  "A bar shows about how much game time is left until it fills.": "Смуга показує, скільки приблизно ігрового часу лишилося до її заповнення.",
+  "Bar size (%)": "Розмір смуги (%)",
+  "How large work bars are drawn, up to five times the game's bar.": "Наскільки великими малюються смуги роботи, аж до п'ятикратного розміру смуги гри.",
+  "Bar text size (%)": "Розмір тексту смуги (%)",
+  "How large the text on work bars is drawn, up to five times the game's text. A bar grows to fit it.": "Наскільки великим малюється текст на смугах роботи, аж до п'ятикратного розміру тексту гри. Смуга росте, щоб текст умістився."
 }
