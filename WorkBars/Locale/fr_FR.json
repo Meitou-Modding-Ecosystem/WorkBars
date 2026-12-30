@@ -11,5 +11,9 @@
   "Show queue count": "Afficher le décompte de la file",
   "A crafting bill's bar shows which one of how many is being made, or the stock against its target.": "La barre d'une commande de fabrication montre lequel est en cours sur combien, ou le stock par rapport à l'objectif.",
   "Show time left": "Afficher le temps restant",
-  "A bar shows about how much game time is left until it fills.": "Une barre indique à peu près combien de temps de jeu il reste avant qu'elle soit pleine."
+  "A bar shows about how much game time is left until it fills.": "Une barre indique à peu près combien de temps de jeu il reste avant qu'elle soit pleine.",
+  "Bar size (%)": "Taille des barres (%)",
+  "How large work bars are drawn, up to five times the game's bar.": "La taille à laquelle les barres de travail sont dessinées, jusqu'à cinq fois la barre du jeu.",
+  "Bar text size (%)": "Taille du texte des barres (%)",
+  "How large the text on work bars is drawn, up to five times the game's text. A bar grows to fit it.": "La taille à laquelle le texte des barres de travail est dessiné, jusqu'à cinq fois le texte du jeu. La barre s'agrandit pour le contenir."
 }

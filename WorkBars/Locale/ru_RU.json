@@ -11,5 +11,9 @@
   "Show queue count": "Показывать счёт очереди",
   "A crafting bill's bar shows which one of how many is being made, or the stock against its target.": "Полоса заказа на изготовление показывает, какой предмет из скольких делается, или запас по сравнению с целью.",
   "Show time left": "Показывать оставшееся время",
-  "A bar shows about how much game time is left until it fills.": "Полоса показывает, сколько примерно игрового времени осталось до её заполнения."
+  "A bar shows about how much game time is left until it fills.": "Полоса показывает, сколько примерно игрового времени осталось до её заполнения.",
+  "Bar size (%)": "Размер полосы (%)",
+  "How large work bars are drawn, up to five times the game's bar.": "Насколько крупно рисуются полосы работы, вплоть до пятикратного размера полосы игры.",
+  "Bar text size (%)": "Размер текста полосы (%)",
+  "How large the text on work bars is drawn, up to five times the game's text. A bar grows to fit it.": "Насколько крупно рисуется текст на полосах работы, вплоть до пятикратного размера текста игры. Полоса растёт, чтобы текст поместился."
 }

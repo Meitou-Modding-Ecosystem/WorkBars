@@ -11,5 +11,9 @@
   "Show queue count": "キューの数を表示",
   "A crafting bill's bar shows which one of how many is being made, or the stock against its target.": "製作指示のバーに、何個中何個目を作っているか、または目標に対する在庫数を表示する。",
   "Show time left": "残り時間を表示",
-  "A bar shows about how much game time is left until it fills.": "バーが満ちるまでのおおよそのゲーム内時間を表示する。"
+  "A bar shows about how much game time is left until it fills.": "バーが満ちるまでのおおよそのゲーム内時間を表示する。",
+  "Bar size (%)": "バーの大きさ (%)",
+  "How large work bars are drawn, up to five times the game's bar.": "作業バーを描く大きさ。ゲームのバーの最大5倍まで。",
+  "Bar text size (%)": "バーの文字の大きさ (%)",
+  "How large the text on work bars is drawn, up to five times the game's text. A bar grows to fit it.": "作業バーの文字を描く大きさ。ゲームの文字の最大5倍まで。バーは文字が収まるように大きくなります。"
 }

@@ -53,6 +53,19 @@ The engine draws the bar at a fixed width (the game's `Kenshi_ProgressBarPanel` 
 plus a margin) and keeps it centred; a caption that fits keeps the game's width, so the game's own bars look as before. On a game where those
 members are missing or changed nothing is patched (the log says so) and long captions are cut off; `TaskBarRoomTests` fails on such an engine.
 
+### Bar and text size
+
+The same prefix sizes this mod's own bars, told from the game's and other mods' by caption (`OwnCaptions`: the captions set at the last two ticks,
+as the frame on screen can be a tick behind). No engine change:
+
+- **Bar size**: the bar is drawn that share of the game's width and height, its top edge kept at the character's feet and its middle over them
+  (`TaskBarRoom.Scaled`), never wider than the window.
+- **Bar text size**: the layout's `Text` widget gets the engine's `FontPixels` property, that share of the game's standard text pixels
+  (`PlayerInterface.StandardPixels`), at most 96 (the engine's largest). The copied layout's root goes in the root parameter too, as the engine
+  positions the bar by that widget. The bar then widens for the caption and grows down until it is 1.4 times the text's height.
+
+The game's lockpicking and training bars and other mods' bars keep the game's size.
+
 ## Captions from other mods
 
 `WorkBarsApi` (type `WorkBars.WorkBarsApi`, assembly `WorkBars`) lets another mod add a short note to the bars this mod shows, without fighting
@@ -72,6 +85,8 @@ Settings screen, Mods page, Work Bars:
 - **Bars for everyone** (off, shown while the bars are on): also town workers and anyone else working a machine.
 - **Show queue count** (on, shown while the bars are on): a crafting bill's count ("Queue count").
 - **Show time left** (on, shown while the bars are on): the time left ("Time left").
+- **Bar size (%)** (100, 100 to 500 in steps of 25, shown while the bars are on): how large this mod's bars are drawn ("Bar and text size").
+- **Bar text size (%)** (100, 100 to 500 in steps of 25, shown while the bars are on): how large their caption is drawn ("Bar and text size").
 
 ## Code
 
@@ -79,7 +94,7 @@ Settings screen, Mods page, Work Bars:
   (each bench owner's research read once a tick). `ResearchViews`: a faction's research view (Meitou 0.27.1's per-faction research, found by
   reflection; an older game shows the single player's). `ShownBars`: setting and taking off this mod's bars. `CraftBills`: a bench's bills, by reflection. `BillTotals`: the bills' amounts, saved.
   `WorkRates`: how fast each bar fills. `BarDetails`: the count, the time left and the caption's brackets.
-  `TaskBarRoom`: the patch that widens a bar for its caption.
+  `TaskBarRoom`: the patch that widens a bar for its caption and sizes this mod's. `OwnCaptions`: which bars are this mod's.
 - Tests (`WorkBars.Tests`) build machines and a world in memory: no game install.
 
 ## What's new
