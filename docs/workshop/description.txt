@@ -9,6 +9,7 @@ A progress bar over each of your people working a machine, like the one the game
 [*][b]Stoves, refineries, mines, wells and other machines:[/b] the item being made and how close the next one is.
 [/list]
 Every bar also shows about how much game time is left until it fills (about 2h 10m), and grows wider when its caption needs the room. Training dummies keep the game's own Training bar. Machines that make nothing, such as generators, show no bar.
+[img]https://raw.githubusercontent.com/Meitou-Modding-Ecosystem/WorkBars/beta/docs/workshop/time-left.png[/img]
 
 [h2]Settings[/h2]
 Under Work Bars on the Mods page of the Settings screen:

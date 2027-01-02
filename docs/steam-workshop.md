@@ -9,7 +9,8 @@ signed in to the Steam account that will own the item.
 - Item: [3856545840](https://steamcommunity.com/sharedfiles/filedetails/?id=3856545840), public, owned by kite651 and watched by Workshop Watcher.
 - Title: `[Meitou] Work Bars`.
 - Description: [workshop/description.txt](workshop/description.txt), Steam BBCode, ASCII, no double quotes or backslashes (`WorkshopPageTests`).
-  steamcmd sets it only when the item is created; after that, change it on the item's page and here together.
+  Workshop Watcher uploads it with each release (the file at the release's tag), so a change reaches the page at the next release.
+  Its pictures (`time-left.png`) are linked from the `beta` branch.
 - Preview: [workshop/preview.png](workshop/preview.png), 800 x 800. Copy it to `$Work\preview.png` in step 3.
 
 The commands use these values. Set them once per PowerShell window:
@@ -147,5 +148,5 @@ The dry run reports the current release as already uploaded. Remove `$Work` once
 ## Each release after that
 
 Release the mod as in step 1. The watcher's next scheduled run downloads the ZIP, checks its SHA-256 and uploads it to the item, with the
-release title and link as the change note. It never changes the item's title, description, preview or visibility: change those on the
-item's page. `powershell -ExecutionPolicy Bypass -File $Watcher status` shows the schedule, the next run and the last upload.
+release title and link as the change note, and sets the description from `docs/workshop/description.txt` at the release's tag. It never
+changes the item's title, preview or visibility: change those on the item's page. `powershell -ExecutionPolicy Bypass -File $Watcher status` shows the schedule, the next run and the last upload.
